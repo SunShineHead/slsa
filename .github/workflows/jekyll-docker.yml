@@ -16,10 +16,11 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3'
+          working-directory: www
           bundler-cache: true
 
       - name: Build site
+        working-directory: www
         run: bundle exec jekyll build --future
         env:
           JEKYLL_ENV: production
